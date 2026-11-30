@@ -8,6 +8,90 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <style>
+  
+.hero {
+  background:
+    radial-gradient(ellipse at 50% 30%,
+      #9b3b17 0%,
+      #5b1018 50%,
+      #27070d 100%);
+  color: #ffe5ad;
+  min-height: 100svh;
+  border: 8px double #d7a84e;
+  box-shadow: inset 0 0 70px #e7a12d44;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero h1 {
+  color: #f8d38a;
+  text-shadow: 0 0 20px #ffb32e88;
+}
+
+.hero .mantra {
+  color: #ffcf6c;
+}
+
+.hero .small-heading {
+  color: #f5d69b;
+}
+
+.hero .ganesh-art {
+  width: min(75vw, 360px);
+  max-height: 400px;
+  filter: drop-shadow(0 0 30px #ffc44c);
+}
+
+@media(max-width:600px) {
+  .hero .ganesh-art {
+    width: min(70vw, 265px);
+    max-height: 310px;
+  }
+}
+
+/* Cinematic wedding section transitions */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(65px) scale(.96);
+  filter: blur(5px);
+  transition:
+    opacity 1.2s ease,
+    transform 1.2s cubic-bezier(.2,.7,.2,1),
+    filter 1.2s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+}
+
+.event-card {
+  transition: transform .6s ease, box-shadow .6s ease;
+}
+
+.event-card:hover {
+  transform: translateY(-10px) scale(1.025);
+}
+
+.hero h1 {
+  animation: nameReveal 2s ease both;
+}
+
+@keyframes nameReveal {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+    letter-spacing: 8px;
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    letter-spacing: normal;
+  }
+}
+
 :root {
   --gold: #bd9250;
   --dark-gold: #8e642e;
@@ -296,45 +380,148 @@ footer {
 }
   
 /* Hanging marigold garlands */
+
+/* ===== ROYAL MARIGOLD GARLANDS ===== */
+
 .garland {
   position: fixed;
   top: 0;
-  z-index: 50;
-  width: 48px;
-  height: 270px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  transform-origin: top center;
+  width: 65px;
+  height: 100vh;
+  height: 100svh;
+  z-index: 100;
   pointer-events: none;
-  animation: garlandSwing 4s ease-in-out infinite;
+  transform-origin: top center;
+  animation: garlandSwing 5s ease-in-out infinite;
 }
 
-.garland.left { left: 8px; }
+.garland.left { left: 3px; }
+
 .garland.right {
-  right: 8px;
-  animation-delay: -2s;
+  right: 3px;
+  animation-delay: -2.5s;
 }
 
-.garland::before {
-  content: "";
+.garland-string {
   position: absolute;
   top: 0;
-  width: 3px;
+  left: 50%;
+  width: 4px;
   height: 100%;
-  background: #a66a24;
-  z-index: -1;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    90deg, #75451a, #d5a348, #714019
+  );
+  border-radius: 10px;
 }
 
-.garland span {
-  font-size: 23px;
-  line-height: 26px;
-  filter: drop-shadow(0 2px 3px #8a3b00);
+.flower {
+  position: absolute;
+  left: 50%;
+  width: 37px;
+  height: 37px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 50%,
+      #a84a00 0 10%,
+      #ffb000 12% 20%,
+      transparent 22%),
+    repeating-conic-gradient(
+      from 0deg,
+      #ffbd19 0deg 12deg,
+      #ed7200 13deg 24deg,
+      #ff9b00 25deg 35deg
+    );
+  box-shadow:
+    0 2px 5px #5c2600aa,
+    inset 0 0 7px #fff0a0;
+}
+
+.flower::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #ffdf42 0 18%, #f47b00 60%, #c64c00);
+  box-shadow: 0 0 5px #ffca42;
+}
+
+.flower::after {
+  content: "✿";
+  position: absolute;
+  inset: -3px;
+  color: #ffd052;
+  font-size: 38px;
+  text-align: center;
+  line-height: 37px;
+  text-shadow: 0 2px 4px #7a3100;
+}
+
+.leaf {
+  position: absolute;
+  left: 50%;
+  width: 20px;
+  height: 10px;
+  background: linear-gradient(90deg,#244b16,#78a83c);
+  border-radius: 100% 0 100% 0;
+}
+
+.leaf.one { transform: translateX(-28px) rotate(-25deg); }
+.leaf.two { transform: translateX(8px) rotate(25deg) scaleX(-1); }
+
+.garland-bell {
+  position: absolute;
+  bottom: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 31px;
+  filter: drop-shadow(0 3px 5px #4c2300);
 }
 
 @keyframes garlandSwing {
-  0%, 100% { transform: rotate(-4deg); }
-  50% { transform: rotate(4deg); }
+  0%,100% { rotate: -2deg; }
+  50% { rotate: 2deg; }
+}
+
+/* Mobile: longer and more prominent garlands */
+@media(max-width:600px) {
+  .garland {
+    width: 43px;
+    height: 94svh;
+  }
+
+  .garland.left { left: 0; }
+  .garland.right { right: 0; }
+
+  .flower {
+    width: 28px;
+    height: 28px;
+  }
+
+  .flower::after {
+    font-size: 29px;
+    line-height: 28px;
+  }
+
+  .flower::before { inset: 5px; }
+
+  .leaf {
+    width: 15px;
+    height: 8px;
+  }
+
+  .garland-bell { font-size: 24px; }
+
+  .hero {
+    padding-left: 45px;
+    padding-right: 45px;
+  }
+
+  .hero h1 {
+    font-size: 58px;
+  }
 }
 
 /* Ganesha animation */
@@ -387,6 +574,58 @@ footer {
   <span>🌼</span><span>🟠</span><span>🌼</span>
   <span>🟠</span><span>🌼</span><span>🟠</span>
   <span>🌼</span><span>🟠</span>
+</div>
+
+<!-- LEFT HANGING FLOWER GARLAND -->
+<div class="garland left">
+  <div class="garland-string"></div>
+
+  <div class="flower" style="top:5%"></div>
+  <div class="flower" style="top:13%"></div>
+  <div class="flower" style="top:21%"></div>
+  <div class="flower" style="top:29%"></div>
+  <div class="flower" style="top:37%"></div>
+  <div class="flower" style="top:45%"></div>
+  <div class="flower" style="top:53%"></div>
+  <div class="flower" style="top:61%"></div>
+  <div class="flower" style="top:69%"></div>
+  <div class="flower" style="top:77%"></div>
+  <div class="flower" style="top:85%"></div>
+  <div class="flower" style="top:93%"></div>
+
+  <div class="leaf one" style="top:17%"></div>
+  <div class="leaf two" style="top:33%"></div>
+  <div class="leaf one" style="top:50%"></div>
+  <div class="leaf two" style="top:67%"></div>
+  <div class="leaf one" style="top:84%"></div>
+
+  <div class="garland-bell">🔔</div>
+</div>
+
+<!-- RIGHT HANGING FLOWER GARLAND -->
+<div class="garland right">
+  <div class="garland-string"></div>
+
+  <div class="flower" style="top:5%"></div>
+  <div class="flower" style="top:13%"></div>
+  <div class="flower" style="top:21%"></div>
+  <div class="flower" style="top:29%"></div>
+  <div class="flower" style="top:37%"></div>
+  <div class="flower" style="top:45%"></div>
+  <div class="flower" style="top:53%"></div>
+  <div class="flower" style="top:61%"></div>
+  <div class="flower" style="top:69%"></div>
+  <div class="flower" style="top:77%"></div>
+  <div class="flower" style="top:85%"></div>
+  <div class="flower" style="top:93%"></div>
+
+  <div class="leaf two" style="top:17%"></div>
+  <div class="leaf one" style="top:33%"></div>
+  <div class="leaf two" style="top:50%"></div>
+  <div class="leaf one" style="top:67%"></div>
+  <div class="leaf two" style="top:84%"></div>
+
+  <div class="garland-bell">🔔</div>
 </div>
 
 <section class="hero fade">

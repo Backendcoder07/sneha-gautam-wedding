@@ -294,6 +294,81 @@ footer {
   .time-box { min-width: 68px; }
   .time-box strong { font-size: 27px; }
 }
+  
+/* Hanging marigold garlands */
+.garland {
+  position: fixed;
+  top: 0;
+  z-index: 50;
+  width: 48px;
+  height: 270px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: top center;
+  pointer-events: none;
+  animation: garlandSwing 4s ease-in-out infinite;
+}
+
+.garland.left { left: 8px; }
+.garland.right {
+  right: 8px;
+  animation-delay: -2s;
+}
+
+.garland::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 3px;
+  height: 100%;
+  background: #a66a24;
+  z-index: -1;
+}
+
+.garland span {
+  font-size: 23px;
+  line-height: 26px;
+  filter: drop-shadow(0 2px 3px #8a3b00);
+}
+
+@keyframes garlandSwing {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
+}
+
+/* Ganesha animation */
+.ganesh-art {
+  width: min(75vw, 350px);
+  max-height: 390px;
+  object-fit: contain;
+  animation: ganeshFloat 4s ease-in-out infinite;
+  filter: drop-shadow(0 0 25px #e9ad43);
+}
+
+@keyframes ganeshFloat {
+  0%,100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-12px) scale(1.025); }
+}
+
+/* Section transitions */
+.reveal {
+  opacity: 0;
+  transform: translateY(55px) scale(.97);
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@media(max-width:600px) {
+  .garland { width: 30px; height: 190px; }
+  .garland span { font-size: 17px; line-height: 20px; }
+  .ganesh-art { width: min(72vw, 280px); }
+}
+
 </style>
 </head>
 
@@ -491,6 +566,27 @@ function updateCountdown() {
 updateCountdown();
 setInterval(updateCountdown, 1000);
 </script>
+
+// Animate each section as visitors scroll
+const sections = document.querySelectorAll(
+  "body > section:not(.hero)"
+);
+
+sections.forEach(section => {
+  section.classList.add("reveal");
+});
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+    }
+  });
+}, {
+  threshold: 0.15
+});
+
+sections.forEach(section => observer.observe(section));
 
 </body>
 </html>

@@ -142,5 +142,30 @@ button {
   <p>॥ शुभ विवाह ॥</p>
 </footer>
 
+<audio id="weddingMusic" loop>
+  <source src="wedding-music.mp3" type="audio/mpeg">
+</audio>
+
+<button id="musicButton"
+  onclick="toggleMusic()"
+  style="position:fixed;bottom:20px;right:20px;z-index:10;">
+  ♫ Play Music
+</button>
+
+<script>
+const music = document.getElementById("weddingMusic");
+const button = document.getElementById("musicButton");
+
+function toggleMusic() {
+  if (music.paused) {
+    music.play();
+    button.textContent = "♫ Music On";
+  } else {
+    music.pause();
+    button.textContent = "♫ Music Off";
+  }
+}
+</script>
+
 </body>
 </html>

@@ -375,22 +375,46 @@ footer {
 <body>
 
 <!-- OPENING -->
+
+<!-- Animated marigold decorations -->
+<div class="garland left">
+  <span>🌼</span><span>🟠</span><span>🌼</span>
+  <span>🟠</span><span>🌼</span><span>🟠</span>
+  <span>🌼</span><span>🟠</span>
+</div>
+
+<div class="garland right">
+  <span>🌼</span><span>🟠</span><span>🌼</span>
+  <span>🟠</span><span>🌼</span><span>🟠</span>
+  <span>🌼</span><span>🟠</span>
+</div>
+
 <section class="hero fade">
-  <div class="ganesh">🙏</div>
+
+  <p class="small-heading">With the blessings of Lord Ganesha</p>
+
+  <img src="ganesh.png"
+       alt="Lord Ganesha"
+       class="ganesh-art">
+
   <p class="mantra">॥ ॐ गणेशाय नमः ॥</p>
 
-  <p class="small-heading">Together with their families</p>
-
-  <p>Joyfully invite you to celebrate their wedding</p>
+  <p class="small-heading">शुभ विवाह</p>
 
   <h1>Sneha <span class="amp">&</span> Gautam</h1>
 
   <div class="divider"></div>
 
-  <p class="small-heading">A beautiful beginning • A lifetime of togetherness</p>
+  <p>Two Hearts... One Beautiful Journey...</p>
 
-  <a href="#welcome" class="btn">Open Invitation ✦</a>
+  <a href="#welcome" class="btn">
+    Explore Invitation ✦
+  </a>
+
+  <p class="small-heading">Scroll Down ↓</p>
+
 </section>
+
 
 <!-- WELCOME -->
 <section class="intro" id="welcome">
@@ -565,9 +589,7 @@ function updateCountdown() {
 
 updateCountdown();
 setInterval(updateCountdown, 1000);
-</script>
-
-// Animate each section as visitors scroll
+  // Animate each section as visitors scroll
 const sections = document.querySelectorAll(
   "body > section:not(.hero)"
 );
@@ -587,6 +609,10 @@ const observer = new IntersectionObserver(entries => {
 });
 
 sections.forEach(section => observer.observe(section));
+
+</script>
+
+
 
 </body>
 </html>

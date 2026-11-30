@@ -589,7 +589,9 @@ function updateCountdown() {
 
 updateCountdown();
 setInterval(updateCountdown, 1000);
-  // Animate each section as visitors scroll
+ 
+</script>
+ // Animate each section as visitors scroll
 const sections = document.querySelectorAll(
   "body > section:not(.hero)"
 );
@@ -609,8 +611,6 @@ const observer = new IntersectionObserver(entries => {
 });
 
 sections.forEach(section => observer.observe(section));
-
-</script>
 
 
 

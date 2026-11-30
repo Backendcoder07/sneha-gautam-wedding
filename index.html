@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sneha & Gautam | Wedding Invitation</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Georgia, serif;
+  background: #fff8ef;
+  color: #542b2b;
+  text-align: center;
+}
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 30px;
+  background: linear-gradient(135deg,#fff3df,#f8dfd5);
+}
+
+.ganesh { font-size: 65px; }
+
+.mantra {
+  color: #a16b27;
+  font-size: 23px;
+}
+
+h1 {
+  font-size: clamp(40px,8vw,75px);
+  color: #8b2838;
+  margin: 20px 0;
+}
+
+h2 { color: #9a6334; }
+
+.card {
+  max-width: 700px;
+  margin: 35px auto;
+  padding: 35px 20px;
+  border: 1px solid #d9b779;
+  border-radius: 18px;
+  background: #fffdf8;
+  box-shadow: 0 8px 25px #542b2b12;
+}
+
+.event {
+  padding: 18px;
+  border-bottom: 1px solid #ead8bd;
+}
+
+footer {
+  padding: 45px 20px;
+  background: #702b39;
+  color: white;
+}
+
+button {
+  background: #8b2838;
+  color: white;
+  border: 0;
+  padding: 13px 25px;
+  border-radius: 25px;
+  cursor: pointer;
+}
+
+.fade {
+  animation: appear 2s ease;
+}
+
+@keyframes appear {
+  from {opacity: 0; transform: translateY(20px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<section class="hero fade">
+  <div class="ganesh">🕉️</div>
+  <p class="mantra">॥ ॐ गणेशाय नमः ॥</p>
+  <p>With the blessings of the Almighty</p>
+  <h1>Sneha <br>&<br> Gautam</h1>
+  <h2>Wedding Invitation</h2>
+  <p>Two hearts, one beautiful journey.</p>
+  <button onclick="document.getElementById('events').scrollIntoView({behavior:'smooth'})">
+    Explore Invitation
+  </button>
+</section>
+
+<section class="card" id="events">
+  <h2>With Joy & Blessings</h2>
+  <p>
+    We cordially invite you to celebrate the wedding
+    ceremonies of Sneha and Gautam.
+    Your presence will make our celebration special.
+  </p>
+</section>
+
+<section class="card">
+  <h2>Wedding Celebrations</h2>
+
+  <div class="event">
+    <h2>Tilak Ceremony</h2>
+    <h3>10 May 2027</h3>
+  </div>
+
+  <div class="event">
+    <h2>Haldi & Mehendi</h2>
+    <h3>12 May 2027</h3>
+  </div>
+
+  <div class="event">
+    <h2>The Wedding</h2>
+    <h3>13 May 2027</h3>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Venue</h2>
+  <p>Tektar, Darbhanga</p>
+  <p>Bihar, India</p>
+  <a href="https://www.google.com/maps/search/?api=1&query=Tektar+Darbhanga+Bihar"
+     target="_blank">
+    View Location on Google Maps
+  </a>
+</section>
+
+<footer>
+  <h2 style="color:#ffe5b5">Your Presence Is Our Blessing</h2>
+  <p>We look forward to celebrating with you!</p>
+  <h2 style="color:white">Sneha & Gautam</h2>
+  <p>॥ शुभ विवाह ॥</p>
+</footer>
+
+</body>
+</html>

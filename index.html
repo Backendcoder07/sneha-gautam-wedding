@@ -135,7 +135,7 @@ body.dark footer{background:#171211}
  align-items:center;
  justify-content:center;
  flex-direction:column;
- transition:1s;
+ transition:2s;
 }
 
 #loader.hide{opacity:0;visibility:hidden}
@@ -257,7 +257,7 @@ nav{
 
 .flower-string:nth-child(1){left:15px;height:100%}
 .flower-string:nth-child(2){left:43px;height:95%;animation-delay:.8s}
-.flower-string:nth-child(3){left:72px;height:100%;animation-delay:1.4s}
+
 
 .flower-string span{
  position:absolute;
@@ -875,13 +875,13 @@ footer p{font-family:'Playfair Display',serif;font-style:italic;font-size:18px;l
 <div class="garland left">
  <div class="flower-string"></div>
  <div class="flower-string"></div>
- <div class="flower-string"></div>
+ 
 </div>
 
 <div class="garland right">
  <div class="flower-string"></div>
  <div class="flower-string"></div>
- <div class="flower-string"></div>
+ 
 </div>
 
 <!-- HERO -->
@@ -1018,6 +1018,21 @@ footer p{font-family:'Playfair Display',serif;font-style:italic;font-size:18px;l
  </div>
 
  <div class="family-grid">
+  
+   <div class="family-card">
+   <div class="family-symbol">👰🏻</div>
+   <h3>Bride's Family</h3>
+   <p>With love and blessings</p>
+   <button onclick="toggleFamily('brideDetails',this)">VIEW FAMILY DETAILS +</button>
+
+   <div class="family-details" id="brideDetails">
+    <p><strong>Bride:</strong> Sneha</p>
+    <p><strong>Father:</strong> Shri Shailendra Mohan Jha</p>
+    <p><strong>Mother:</strong> Smt. Nikam Jha]</p>
+    <p><strong>Residence:</strong> Tektar , Darbhanga</p>
+   </div>
+  </div>
+
 
   <div class="family-card">
    <div class="family-symbol">🤵🏻</div>
@@ -1027,26 +1042,13 @@ footer p{font-family:'Playfair Display',serif;font-style:italic;font-size:18px;l
 
    <div class="family-details" id="groomDetails">
     <p><strong>Groom:</strong> Gautam</p>
-    <p><strong>Father:</strong> Sri Dayanand Singh</p>
-    <p><strong>Mother:</strong> Smt. Suneeta Devi</p>
-    <p><strong>Residence:</strong> Dubhal, Gaya</p>
+    <p><strong>Father:</strong> type </p>
+    <p><strong>Mother:</strong> type </p>
+    <p><strong>Residence:</strong> type </p>
    </div>
   </div>
 
-  <div class="family-card">
-   <div class="family-symbol">👰🏻</div>
-   <h3>Bride's Family</h3>
-   <p>With love and blessings</p>
-   <button onclick="toggleFamily('brideDetails',this)">VIEW FAMILY DETAILS +</button>
-
-   <div class="family-details" id="brideDetails">
-    <p><strong>Bride:</strong> Sneha</p>
-    <p><strong>Father:</strong> [Father's Name]</p>
-    <p><strong>Mother:</strong> [Mother's Name]</p>
-    <p><strong>Residence:</strong> [Village / Town]</p>
-   </div>
-  </div>
-
+ 
  </div>
 </section>
 
@@ -1252,7 +1254,7 @@ musicToggle.addEventListener("click",async()=>{
  }else{
   music.pause();
   musicPlaying=false;
-  musicToggle.textContent="♫";
+  musicToggle.textContent="🔇";
   musicLabel.textContent="MUSIC OFF";
  }
 

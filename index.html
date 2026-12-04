@@ -776,6 +776,34 @@ footer p{font-family:'Playfair Display',serif;font-style:italic;font-size:18px;l
  }
 
  #themeToggle{left:48px}
+ let musicPlaying=false;
+
+musicToggle.addEventListener("click",async()=>{
+
+ if(!musicPlaying){
+  try{
+   await music.play();
+   musicPlaying=true;
+   musicToggle.textContent="♫";
+   musicLabel.textContent="MUSIC ON";
+  }catch(error){
+   musicLabel.textContent="ADD MP3 FILE";
+   musicToggle.textContent="♫";
+  }
+ }else{
+  music.pause();
+  musicPlaying=false;
+  musicToggle.textContent="♫";
+  musicLabel.textContent="MUSIC OFF";
+ }
+
+});
+
+music.addEventListener("error",()=>{
+ if(!musicPlaying){
+  musicLabel.textContent="ADD MP3 FILE";
+ }
+});
  #musicToggle{right:48px}
 
  .control-label{display:none}
@@ -1328,24 +1356,6 @@ document.getElementById("lightbox").addEventListener("click",e=>{
 });
 
 </script>
- <script>
-const music = document.getElementById("bgMusic");
-const musicBtn = document.getElementById("musicToggle");
-
-musicBtn.addEventListener("click", async () => {
-  try {
-    if (music.paused) {
-      await music.play();
-      musicBtn.innerHTML = "⏸";
-    } else {
-      music.pause();
-      musicBtn.innerHTML = "🎵";
-    }
-  } catch (error) {
-    console.error("Music playback error:", error);
-    alert("Music could not play. Please check the audio file.");
-  }
-});
-</script>
+ 
 </body>
 </html>

@@ -1210,38 +1210,6 @@ themeToggle.addEventListener("click",()=>{
 
 /* BACKGROUND MUSIC */
 
-const music=document.getElementById("weddingMusic");
-const musicToggle=document.getElementById("musicToggle");
-const musicLabel=document.getElementById("musicLabel");
-
-let musicPlaying=false;
-
-musicToggle.addEventListener("click",async()=>{
-
- if(!musicPlaying){
-  try{
-   await music.play();
-   musicPlaying=true;
-   musicToggle.textContent="♫";
-   musicLabel.textContent="MUSIC ON";
-  }catch(error){
-   musicLabel.textContent="ADD MP3 FILE";
-   musicToggle.textContent="♫";
-  }
- }else{
-  music.pause();
-  musicPlaying=false;
-  musicToggle.textContent="♫";
-  musicLabel.textContent="MUSIC OFF";
- }
-
-});
-
-music.addEventListener("error",()=>{
- if(!musicPlaying){
-  musicLabel.textContent="ADD MP3 FILE";
- }
-});
 
 /* MOBILE MENU */
 
@@ -1359,6 +1327,25 @@ document.getElementById("lightbox").addEventListener("click",e=>{
  if(e.target.id==="lightbox")closeLightbox();
 });
 
+</script>
+ <script>
+const music = document.getElementById("bgMusic");
+const musicBtn = document.getElementById("musicToggle");
+
+musicBtn.addEventListener("click", async () => {
+  try {
+    if (music.paused) {
+      await music.play();
+      musicBtn.innerHTML = "⏸";
+    } else {
+      music.pause();
+      musicBtn.innerHTML = "🎵";
+    }
+  } catch (error) {
+    console.error("Music playback error:", error);
+    alert("Music could not play. Please check the audio file.");
+  }
+});
 </script>
 </body>
 </html>

@@ -4,22 +4,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sneha & Gautam | Wedding Invitation</title>
+<title>Sneha ♥ Gautam | Wedding Invitation</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --cream: #fff7ec;
-  --light: #ffecdc;
-  --peach: #f3c9a9;
-  --red: #9d332d;
-  --darkred: #6f211f;
-  --gold: #c28a39;
-  --text: #56352c;
-  --white: #fffdf8;
-  --card: #fffaf3;
+  --bg: #fff7ed;
+  --section: #fff0e2;
+  --card: #fffaf4;
+  --text: #60392e;
+  --red: #96372e;
+  --gold: #c28b43;
 }
 
 * {
@@ -31,56 +27,46 @@
 
 body {
   font-family: 'Poppins', sans-serif;
-  background: var(--cream);
+  background: var(--bg);
   color: var(--text);
   overflow-x: hidden;
-  transition: background .4s, color .4s;
+  transition: .4s;
 }
 
 body.dark {
-  --cream: #171313;
-  --light: #29201e;
-  --peach: #47312b;
-  --red: #d17b66;
-  --darkred: #e8a08c;
-  --gold: #d6ad69;
-  --text: #f8e9dc;
-  --white: #211b19;
-  --card: #302522;
+  --bg: #191312;
+  --section: #271d1a;
+  --card: #302421;
+  --text: #f6e7da;
+  --red: #dc9179;
+  --gold: #e0b76e;
 }
 
-/* NAVIGATION */
+/* NAVBAR */
 
 header {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  z-index: 100;
-  background: rgba(255,247,236,.96);
-  border-bottom: 1px solid rgba(194,138,57,.3);
-}
-
-body.dark header {
-  background: rgba(33,27,25,.97);
+  position: relative;
+  z-index: 1000;
+  background: var(--bg);
+  border-bottom: 1px solid var(--gold);
 }
 
 .navbar {
-  height: 72px;
+  height: 75px;
   max-width: 1250px;
   margin: auto;
   padding: 0 30px;
   display: flex;
-  align-items: center;
   justify-content: space-between;
+  align-items: center;
 }
 
 .logo {
   font-family: 'Great Vibes', cursive;
-  font-size: 34px;
+  font-size: 37px;
   color: var(--red);
-  white-space: nowrap;
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .logo span {
@@ -89,18 +75,16 @@ body.dark header {
 
 .nav-links {
   display: flex;
-  gap: 25px;
-  align-items: center;
+  gap: 24px;
   list-style: none;
 }
 
 .nav-links a {
-  color: var(--text);
   text-decoration: none;
-  font-size: 12px;
-  text-transform: uppercase;
+  color: var(--text);
+  font-size: 11px;
   letter-spacing: 1px;
-  transition: .3s;
+  text-transform: uppercase;
 }
 
 .nav-links a:hover {
@@ -109,149 +93,272 @@ body.dark header {
 
 .menu-btn {
   display: none;
-  border: none;
   background: none;
-  color: var(--red);
+  border: none;
   font-size: 27px;
+  color: var(--red);
   cursor: pointer;
 }
 
-/* DARK MODE */
+/* DARK MODE BUTTON */
 
 .theme-toggle {
   position: fixed;
-  top: 88px;
+  top: 91px;
   left: 17px;
-  z-index: 10001;
-  width: 43px;
+  z-index: 1500;
   height: 43px;
-  border-radius: 50%;
+  width: 43px;
   border: 1px solid var(--gold);
-  background: var(--white);
+  border-radius: 50%;
+  background: var(--card);
   color: var(--gold);
-  font-size: 21px;
+  font-size: 20px;
   cursor: pointer;
-  box-shadow: 0 4px 15px rgba(0,0,0,.15);
-  transition: .3s;
+  box-shadow: 0 4px 15px #0002;
 }
 
-.theme-toggle:hover {
-  transform: rotate(25deg) scale(1.08);
-}
+/* GARLAND AREA: STARTS BELOW NAVBAR */
 
-/* LONG HANGING MARIGOLD GARLANDS */
-
-.garland-container {
-  position: fixed;
-  top: 71px;
+.garland-frame {
+  position: absolute;
+  top: 75px;
   left: 0;
   width: 100%;
-  height: calc(100vh - 71px);
+  height: calc(100vh - 75px);
+  min-height: 500px;
+  z-index: 20;
   pointer-events: none;
-  z-index: 90;
+  overflow: hidden;
   display: flex;
   justify-content: space-between;
   padding: 0 12px;
-  overflow: hidden;
 }
 
 .garland {
-  width: 42px;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
   position: relative;
-  animation: sway 4s ease-in-out infinite alternate;
+  width: 48px;
+  height: 100%;
   transform-origin: top center;
+  animation: garlandSwing 4s ease-in-out infinite alternate;
 }
 
-.garland:nth-child(2) {
-  animation-delay: -2s;
-}
-
-.garland:nth-child(3) {
-  animation-delay: -1s;
-}
-
-.garland:nth-child(4) {
-  animation-delay: -3s;
-}
+.garland:nth-child(2) { animation-delay: -1s; }
+.garland:nth-child(3) { animation-delay: -2s; }
+.garland:nth-child(4) { animation-delay: -3s; }
 
 .garland-string {
   position: absolute;
+  left: 50%;
   top: 0;
-  width: 2px;
   height: 100%;
-  background: linear-gradient(#a36b24, #d5a044, #a36b24);
-  opacity: .85;
+  width: 3px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    90deg,
+    #9c591e,
+    #e6b64b,
+    #b16b25
+  );
+  border-radius: 10px;
 }
 
-.flower {
+.garland-flowers {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.marigold {
+  width: 31px;
+  height: 31px;
+  flex-shrink: 0;
+  margin-bottom: -3px;
+  border-radius: 50%;
+  position: relative;
+  background:
+    radial-gradient(circle, #b63c13 0 15%, transparent 17%),
+    radial-gradient(ellipse at 50% 0%, #ffcf37 0 29%, transparent 32%),
+    radial-gradient(ellipse at 100% 50%, #f17a0b 0 29%, transparent 32%),
+    radial-gradient(ellipse at 50% 100%, #ffbd26 0 29%, transparent 32%),
+    radial-gradient(ellipse at 0% 50%, #ed8510 0 29%, transparent 32%);
+  filter: drop-shadow(0 2px 2px #713b172c);
+}
+
+.marigold:nth-child(even) {
+  width: 26px;
+  height: 26px;
+}
+
+.marigold:nth-child(3n) {
+  width: 34px;
+  height: 34px;
+  background:
+    radial-gradient(circle, #a93215 0 15%, transparent 17%),
+    radial-gradient(ellipse at 50% 0%, #ffdc51 0 29%, transparent 32%),
+    radial-gradient(ellipse at 100% 50%, #ff8a0c 0 29%, transparent 32%),
+    radial-gradient(ellipse at 50% 100%, #ffbd26 0 29%, transparent 32%),
+    radial-gradient(ellipse at 0% 50%, #f18b13 0 29%, transparent 32%);
+}
+
+@keyframes garlandSwing {
+  from { transform: rotate(-2deg); }
+  to { transform: rotate(2deg); }
+}
+
+/* HERO */
+
+.hero {
+  min-height: calc(100vh - 75px);
+  padding: 90px 20px 65px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at center, #fffdf7 0%, transparent 65%),
+    linear-gradient(135deg, #fff1df, #f5d6bd, #fff5e8);
+}
+
+body.dark .hero {
+  background: radial-gradient(ellipse at center, #382822, #191312 75%);
+}
+
+.hero::before,
+.hero::after {
+  content: "❀";
+  position: absolute;
+  color: #c28b4325;
+  font-size: 180px;
+}
+
+.hero::before {
+  top: 10%;
+  left: -40px;
+}
+
+.hero::after {
+  bottom: 3%;
+  right: -40px;
+}
+
+.ganesh {
+  width: 140px;
+  height: 140px;
   position: relative;
   z-index: 2;
-  flex-shrink: 0;
-  width: 27px;
-  height: 27px;
-  margin-top: -2px;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at center, #a83c19 0 18%, transparent 20%),
-    radial-gradient(ellipse at 50% 0%, #ffbb20 0 28%, transparent 31%),
-    radial-gradient(ellipse at 100% 50%, #f68b0d 0 28%, transparent 31%),
-    radial-gradient(ellipse at 50% 100%, #ffbd25 0 28%, transparent 31%),
-    radial-gradient(ellipse at 0% 50%, #f68b0d 0 28%, transparent 31%);
-  filter: drop-shadow(0 2px 2px rgba(95,40,10,.2));
+  animation: float 4s ease-in-out infinite;
+  filter: drop-shadow(0 7px 10px #8a451d30);
 }
 
-.flower:nth-child(3n) {
-  width: 23px;
-  height: 23px;
-  background:
-    radial-gradient(circle at center, #b74320 0 18%, transparent 20%),
-    radial-gradient(ellipse at 50% 0%, #ffdb53 0 30%, transparent 33%),
-    radial-gradient(ellipse at 100% 50%, #f4a01b 0 30%, transparent 33%),
-    radial-gradient(ellipse at 50% 100%, #ffdb53 0 30%, transparent 33%),
-    radial-gradient(ellipse at 0% 50%, #f4a01b 0 30%, transparent 33%);
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
 }
 
-.garland:nth-child(even) {
-  width: 32px;
-}
-
-.garland:nth-child(even) .flower {
-  width: 22px;
-  height: 22px;
-}
-
-@keyframes sway {
-  from { transform: rotate(-3deg); }
-  to { transform: rotate(3deg); }
-}
-
-/* GENERAL SECTIONS */
-
-section {
-  position: relative;
-  padding: 95px 8%;
-  text-align: center;
-  background: var(--cream);
-  transition: background .4s, color .4s;
-}
-
-.section-title {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(38px, 5vw, 55px);
+.om {
   color: var(--red);
-  margin-bottom: 12px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  letter-spacing: 3px;
+  margin: 14px 0;
+  position: relative;
+  z-index: 2;
 }
 
-.section-subtitle {
+.hero-small {
   color: var(--gold);
   font-size: 12px;
   letter-spacing: 4px;
   text-transform: uppercase;
-  margin-bottom: 38px;
+  position: relative;
+  z-index: 2;
+}
+
+.hero h1 {
+  font-family: 'Great Vibes', cursive;
+  color: var(--red);
+  font-size: clamp(65px, 11vw, 115px);
+  font-weight: 400;
+  margin: 10px 0;
+  line-height: 1.25;
+  position: relative;
+  z-index: 2;
+}
+
+.hero h1 span {
+  color: var(--gold);
+}
+
+.hero-description {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 25px;
+  max-width: 580px;
+  line-height: 1.5;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-date {
+  color: var(--red);
+  font-size: 12px;
+  letter-spacing: 3px;
+  margin-top: 23px;
+  position: relative;
+  z-index: 2;
+}
+
+.gold-line {
+  width: 115px;
+  height: 1px;
+  background: var(--gold);
+  margin: 18px auto;
+}
+
+.main-btn {
+  display: inline-block;
+  text-decoration: none;
+  color: white;
+  background: var(--red);
+  border-radius: 30px;
+  padding: 13px 28px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  margin-top: 25px;
+  position: relative;
+  z-index: 2;
+  transition: .3s;
+}
+
+.main-btn:hover {
+  transform: translateY(-4px);
+}
+
+/* SECTIONS */
+
+section:not(.hero) {
+  padding: 85px 8%;
+  text-align: center;
+  background: var(--bg);
+}
+
+.section-title {
+  color: var(--red);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(38px, 5vw, 55px);
+}
+
+.section-subtitle {
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin: 12px 0 38px;
 }
 
 .ornament {
@@ -260,145 +367,23 @@ section {
   margin: 15px 0;
 }
 
-/* HERO */
-
-.hero {
-  min-height: 100vh;
-  padding: 145px 20px 75px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  background:
-    radial-gradient(ellipse at center, rgba(255,255,255,.8), transparent 65%),
-    linear-gradient(135deg, #fff4e7, #f5d8c3, #fff1df);
-  overflow: hidden;
-}
-
-body.dark .hero {
-  background: radial-gradient(ellipse at center, #382a25, #171313 75%);
-}
-
-.hero::before,
-.hero::after {
-  content: "❀";
-  position: absolute;
-  color: rgba(183,113,53,.17);
-  font-size: 200px;
-}
-
-.hero::before {
-  top: 15%;
-  left: -45px;
-}
-
-.hero::after {
-  bottom: 5%;
-  right: -45px;
-}
-
-.ganesh {
-  width: 145px;
-  height: 145px;
-  margin-bottom: 15px;
-  animation: float 4s ease-in-out infinite;
-  filter: drop-shadow(0 8px 12px rgba(129,61,27,.16));
-}
-
-@keyframes float {
-  0%,100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
-}
-
-.om {
-  font-family: 'Cormorant Garamond', serif;
-  color: var(--red);
-  font-size: 21px;
-  letter-spacing: 3px;
-  margin-bottom: 18px;
-}
-
-.hero-small {
-  color: var(--gold);
-  font-size: 12px;
-  letter-spacing: 5px;
-  text-transform: uppercase;
-}
-
-.hero h1 {
-  font-family: 'Great Vibes', cursive;
-  font-size: clamp(65px, 11vw, 115px);
-  color: var(--red);
-  font-weight: 400;
-  line-height: 1.2;
-  margin: 12px 0;
-}
-
-.hero h1 span {
-  color: var(--gold);
-  display: inline-block;
-  margin: 0 10px;
-}
-
-.hero-description {
-  max-width: 580px;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 25px;
-  line-height: 1.5;
-  margin-top: 12px;
-}
-
-.hero-date {
-  margin-top: 25px;
-  color: var(--darkred);
-  letter-spacing: 3px;
-  font-size: 13px;
-}
-
-.gold-line {
-  width: 120px;
-  height: 1px;
-  background: var(--gold);
-  margin: 20px auto;
-}
-
-/* BUTTON */
-
-.main-btn {
-  display: inline-block;
-  text-decoration: none;
-  background: var(--red);
-  color: white;
-  padding: 13px 30px;
-  border-radius: 30px;
-  margin-top: 28px;
-  letter-spacing: 1px;
-  font-size: 12px;
-  transition: .3s;
-}
-
-.main-btn:hover {
-  background: var(--darkred);
-  transform: translateY(-3px);
-}
-
 /* INVITATION */
 
 .invitation {
-  background: var(--white);
+  background: var(--section) !important;
 }
 
-.invitation-content {
+.invitation-box {
   max-width: 760px;
   margin: auto;
+  padding: 40px 25px;
   border: 1px solid var(--gold);
-  outline: 1px solid rgba(194,138,57,.35);
-  outline-offset: 9px;
-  padding: 45px 30px;
   background: var(--card);
+  outline: 1px solid #c28b4350;
+  outline-offset: 8px;
 }
 
-.invitation-content p {
+.invitation-box p {
   font-family: 'Cormorant Garamond', serif;
   font-size: 24px;
   line-height: 1.7;
@@ -406,174 +391,147 @@ body.dark .hero {
 
 .invitation-names {
   font-family: 'Great Vibes', cursive;
-  color: var(--red);
   font-size: 55px;
+  color: var(--red);
   margin: 20px 0;
 }
 
 /* COUPLE */
 
 .couple {
-  background: var(--light);
+  background: var(--section) !important;
 }
 
 .couple-container {
   max-width: 900px;
   margin: auto;
   display: grid;
-  grid-template-columns: 1fr 100px 1fr;
+  grid-template-columns: 1fr 80px 1fr;
+  gap: 20px;
   align-items: center;
-  gap: 25px;
 }
 
 .person-card {
   padding: 35px 20px;
+  border: 1px solid var(--gold);
+  border-radius: 140px 140px 18px 18px;
   background: var(--card);
-  border: 1px solid rgba(194,138,57,.5);
-  border-radius: 140px 140px 20px 20px;
-  box-shadow: 0 10px 30px rgba(91,45,25,.07);
 }
 
 .person-icon {
-  width: 115px;
-  height: 115px;
+  width: 110px;
+  height: 110px;
+  margin: 0 auto 18px;
   border-radius: 50%;
-  margin: 0 auto 20px;
-  background: linear-gradient(135deg, #f5d6b9, #eab58d);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 55px;
+  background: #f2d2b4;
+  display: grid;
+  place-items: center;
+  font-size: 48px;
 }
 
 .person-card h3 {
   font-family: 'Great Vibes', cursive;
-  font-size: 43px;
   color: var(--red);
+  font-size: 43px;
   font-weight: 400;
 }
 
 .person-card p {
   font-family: 'Cormorant Garamond', serif;
   font-size: 20px;
-  margin-top: 10px;
 }
 
-.couple-heart {
-  font-size: 55px;
+.heart {
+  font-size: 48px;
   color: var(--red);
 }
 
 /* FAMILY */
 
-.family {
-  background: var(--cream);
-}
-
 .family-box {
-  max-width: 750px;
+  max-width: 740px;
   margin: auto;
   padding: 35px;
   background: var(--card);
   border: 1px solid var(--gold);
-  border-radius: 10px;
-}
-
-.family-box p {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 24px;
-  line-height: 1.8;
 }
 
 .family-box h3 {
   font-family: 'Great Vibes', cursive;
-  font-size: 38px;
   color: var(--red);
+  font-size: 39px;
   font-weight: 400;
+}
+
+.family-box p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 23px;
+  line-height: 1.7;
   margin: 15px 0;
 }
 
 /* EVENTS */
 
 .events {
-  background: var(--light);
+  background: var(--section) !important;
 }
 
-.event-container {
-  max-width: 1100px;
+.event-grid {
+  max-width: 1050px;
   margin: auto;
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 25px;
+  gap: 22px;
 }
 
 .event-card {
-  position: relative;
   background: var(--card);
-  border: 1px solid rgba(194,138,57,.55);
-  padding: 35px 25px;
+  border: 1px solid #c28b4380;
   border-radius: 12px;
-  transition: .4s;
-  overflow: hidden;
+  padding: 35px 20px;
+  transition: .35s;
 }
 
 .event-card:hover {
-  transform: translateY(-9px);
-  box-shadow: 0 15px 35px rgba(92,43,24,.12);
+  transform: translateY(-8px);
+  box-shadow: 0 12px 30px #0002;
 }
 
 .event-icon {
-  font-size: 45px;
-  margin-bottom: 15px;
+  font-size: 42px;
 }
 
 .event-card h3 {
   font-family: 'Cormorant Garamond', serif;
   color: var(--red);
-  font-size: 34px;
+  font-size: 33px;
+  margin: 12px 0;
 }
 
 .event-card .date {
   color: var(--gold);
-  font-size: 13px;
+  font-size: 12px;
   letter-spacing: 2px;
-  margin: 12px 0;
-  font-weight: 600;
-}
-
-.event-card p {
-  font-size: 13px;
-  line-height: 1.8;
+  margin-bottom: 12px;
 }
 
 /* VENUE */
 
-.venue {
-  background: var(--white);
-}
-
-.venue-card {
+.venue-box {
   max-width: 700px;
   margin: auto;
-  padding: 40px;
   background: var(--card);
   border: 1px solid var(--gold);
-  border-radius: 12px;
+  padding: 35px;
 }
 
-.venue-card .location-icon {
-  font-size: 45px;
-  margin-bottom: 15px;
-}
-
-.venue-card h3 {
-  color: var(--red);
+.venue-box h3 {
   font-family: 'Cormorant Garamond', serif;
   font-size: 35px;
+  color: var(--red);
 }
 
-.venue-card p {
-  font-size: 14px;
+.venue-box p {
   line-height: 2;
   margin-top: 12px;
 }
@@ -581,8 +539,8 @@ body.dark .hero {
 /* COUNTDOWN */
 
 .countdown {
-  background: linear-gradient(135deg, #9d332d, #6f211f);
-  color: #fff7ec;
+  background: linear-gradient(135deg, #91352d, #5e211e) !important;
+  color: white;
 }
 
 .countdown .section-title {
@@ -590,54 +548,48 @@ body.dark .hero {
 }
 
 .countdown .section-subtitle {
-  color: #f4d5a0;
+  color: #f3d6a1;
 }
 
-.countdown-grid {
+.count-grid {
   max-width: 650px;
-  margin: 35px auto 0;
+  margin: auto;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 15px;
+  gap: 12px;
 }
 
 .time-box {
-  border: 1px solid rgba(255,255,255,.5);
-  padding: 25px 10px;
-  background: rgba(255,255,255,.08);
+  border: 1px solid #ffffff80;
+  padding: 22px 10px;
+  background: #ffffff12;
   border-radius: 10px;
 }
 
 .time-box h3 {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 42px;
-  color: #ffe1aa;
+  font-size: 40px;
+  color: #ffe0a8;
 }
 
 .time-box p {
   font-size: 10px;
   letter-spacing: 2px;
-  text-transform: uppercase;
-  margin-top: 5px;
 }
 
 /* GALLERY */
-
-.gallery {
-  background: var(--cream);
-}
 
 .gallery-grid {
   max-width: 1050px;
   margin: auto;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 15px;
+  gap: 14px;
 }
 
 .gallery-grid img {
   width: 100%;
-  height: 270px;
+  height: 260px;
   object-fit: cover;
   border-radius: 10px;
   cursor: pointer;
@@ -648,17 +600,16 @@ body.dark .hero {
   transform: scale(1.025);
 }
 
-/* IMAGE PREVIEW */
+/* LIGHTBOX */
 
 .lightbox {
   position: fixed;
   inset: 0;
-  z-index: 20000;
-  background: rgba(0,0,0,.9);
+  z-index: 3000;
+  background: #000e;
   display: none;
   align-items: center;
   justify-content: center;
-  padding: 20px;
 }
 
 .lightbox.active {
@@ -668,17 +619,16 @@ body.dark .hero {
 .lightbox img {
   max-width: 90%;
   max-height: 85vh;
-  border-radius: 10px;
 }
 
-.lightbox-close {
+.lightbox button {
   position: absolute;
-  top: 25px;
-  right: 30px;
-  font-size: 35px;
+  right: 25px;
+  top: 15px;
   color: white;
   background: none;
   border: none;
+  font-size: 40px;
   cursor: pointer;
 }
 
@@ -686,31 +636,24 @@ body.dark .hero {
 
 .petal {
   position: absolute;
-  top: -30px;
+  top: -25px;
   pointer-events: none;
   z-index: 5;
-  font-size: 20px;
-  animation: petalFall linear forwards;
+  animation: fall linear forwards;
 }
 
-@keyframes petalFall {
-  0% {
-    transform: translateY(-20px) rotate(0deg);
-    opacity: 0;
-  }
-  10% { opacity: .9; }
-  100% {
-    transform: translateY(500px) rotate(360deg);
-    opacity: 0;
-  }
+@keyframes fall {
+  0% { transform: translateY(0) rotate(0); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translateY(450px) rotate(360deg); opacity: 0; }
 }
 
-/* REVEAL ANIMATION */
+/* REVEAL */
 
 .reveal {
   opacity: 0;
-  transform: translateY(35px);
-  transition: opacity .8s ease, transform .8s ease;
+  transform: translateY(30px);
+  transition: .8s;
 }
 
 .reveal.show {
@@ -721,50 +664,36 @@ body.dark .hero {
 /* FOOTER */
 
 footer {
+  text-align: center;
+  padding: 60px 20px;
   background: #542723;
   color: #fff0df;
-  padding: 65px 20px;
-  text-align: center;
 }
 
 footer h2 {
   font-family: 'Great Vibes', cursive;
-  font-size: 65px;
-  font-weight: 400;
   color: #f6d5a0;
+  font-size: 60px;
+  font-weight: 400;
 }
 
 footer p {
-  font-size: 12px;
+  font-size: 11px;
   letter-spacing: 2px;
-  margin-top: 15px;
+  margin-top: 12px;
 }
 
-/* RESPONSIVE DESIGN */
+/* MOBILE */
 
-@media(max-width: 850px) {
-  .nav-links {
-    gap: 12px;
-  }
-
-  .nav-links a {
-    font-size: 10px;
-  }
-
-  .gallery-grid img {
-    height: 220px;
-  }
-}
-
-@media(max-width: 650px) {
+@media(max-width: 700px) {
 
   .navbar {
     height: 65px;
-    padding: 0 16px;
+    padding: 0 15px;
   }
 
   .logo {
-    font-size: 30px;
+    font-size: 32px;
   }
 
   .menu-btn {
@@ -777,26 +706,23 @@ footer p {
     top: 65px;
     left: 0;
     width: 100%;
-    background: var(--white);
     padding: 22px;
+    background: var(--card);
     flex-direction: column;
     gap: 20px;
-    box-shadow: 0 10px 15px rgba(0,0,0,.1);
+    box-shadow: 0 8px 15px #0002;
   }
 
   .nav-links.active {
     display: flex;
   }
 
-  .nav-links a {
-    font-size: 12px;
-  }
-
-  /* Full-height hanging flower decorations */
-  .garland-container {
+  /* GARLANDS START EXACTLY BELOW MOBILE MENU BAR */
+  .garland-frame {
     top: 65px;
     height: calc(100vh - 65px);
-    padding: 0 4px;
+    padding: 0 3px;
+    min-height: 500px;
   }
 
   .garland {
@@ -804,48 +730,48 @@ footer p {
   }
 
   .garland:nth-child(even) {
-    width: 19px;
+    width: 18px;
   }
 
-  .flower {
+  .marigold {
     width: 19px;
     height: 19px;
   }
 
-  .flower:nth-child(3n) {
+  .marigold:nth-child(even) {
     width: 17px;
     height: 17px;
   }
 
-  .garland:nth-child(even) .flower {
-    width: 16px;
-    height: 16px;
+  .marigold:nth-child(3n) {
+    width: 22px;
+    height: 22px;
   }
 
   .theme-toggle {
     top: 76px;
-    left: 10px;
+    left: 9px;
     width: 37px;
     height: 37px;
-    font-size: 18px;
-  }
-
-  section {
-    padding: 75px 8%;
+    font-size: 17px;
   }
 
   .hero {
-    padding-top: 125px;
-    min-height: 95vh;
+    min-height: calc(100vh - 65px);
+    padding: 90px 22px 55px;
   }
 
   .ganesh {
-    width: 115px;
-    height: 115px;
+    width: 112px;
+    height: 112px;
   }
 
   .hero-description {
     font-size: 21px;
+  }
+
+  section:not(.hero) {
+    padding: 70px 7%;
   }
 
   .couple-container {
@@ -853,8 +779,8 @@ footer p {
     gap: 15px;
   }
 
-  .couple-heart {
-    font-size: 35px;
+  .heart {
+    font-size: 34px;
   }
 
   .person-card {
@@ -863,57 +789,31 @@ footer p {
     margin: auto;
   }
 
-  .event-container {
+  .event-grid {
     grid-template-columns: 1fr;
   }
 
-  .countdown-grid {
+  .count-grid {
     grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-  }
-
-  .time-box {
-    padding: 18px 8px;
-  }
-
-  .time-box h3 {
-    font-size: 35px;
   }
 
   .gallery-grid {
     grid-template-columns: repeat(2, 1fr);
-    gap: 9px;
+    gap: 8px;
   }
 
   .gallery-grid img {
-    height: 180px;
-  }
-
-  .family-box,
-  .venue-card {
-    padding: 25px 18px;
+    height: 175px;
   }
 }
 
 @media(max-width: 370px) {
+  .hero h1 {
+    font-size: 58px;
+  }
+
   .gallery-grid img {
     height: 145px;
-  }
-
-  .hero h1 {
-    font-size: 59px;
-  }
-
-  .garland-container {
-    padding: 0 2px;
-  }
-}
-
-@media(prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    scroll-behavior: auto !important;
-    animation-duration: .01ms !important;
-    transition-duration: .01ms !important;
   }
 }
 </style>
@@ -921,9 +821,10 @@ footer p {
 
 <body>
 
-<!-- NAVIGATION -->
+<!-- NAVIGATION BAR -->
 <header>
   <nav class="navbar">
+
     <a href="#home" class="logo">S <span>♥</span> G</a>
 
     <ul class="nav-links" id="navLinks">
@@ -936,38 +837,42 @@ footer p {
       <li><a href="#gallery">Gallery</a></li>
     </ul>
 
-    <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+    <button class="menu-btn" id="menuBtn">☰</button>
+
   </nav>
 </header>
 
-<!-- HANGING MARIGOLD GARLANDS -->
-<div class="garland-container" aria-hidden="true">
+<!-- FLOWERS BEGIN BELOW NAVBAR -->
+<div class="garland-frame" id="garlandFrame" aria-hidden="true">
 
   <div class="garland">
     <div class="garland-string"></div>
+    <div class="garland-flowers"></div>
   </div>
 
   <div class="garland">
     <div class="garland-string"></div>
+    <div class="garland-flowers"></div>
   </div>
 
   <div class="garland">
     <div class="garland-string"></div>
+    <div class="garland-flowers"></div>
   </div>
 
   <div class="garland">
     <div class="garland-string"></div>
+    <div class="garland-flowers"></div>
   </div>
 
 </div>
 
 <!-- DARK MODE -->
-<button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
+<button class="theme-toggle" id="themeToggle">🌙</button>
 
-<!-- HERO -->
+<!-- FIRST PAGE -->
 <section class="hero" id="home">
 
-  <!-- Decorative Ganesh illustration -->
   <svg class="ganesh" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
     <g fill="none" stroke="#a84927" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
       <path d="M100 25 C70 25 48 48 48 75 C48 92 59 105 76 109"/>
@@ -981,7 +886,6 @@ footer p {
       <path d="M126 105 C135 116 139 131 136 146"/>
       <path d="M65 146 Q100 168 135 146"/>
       <path d="M78 150 Q100 180 122 150"/>
-      <path d="M85 55 Q100 42 115 55"/>
       <path d="M100 25 L100 10"/>
       <path d="M88 13 Q100 2 112 13"/>
       <path d="M45 80 Q28 68 35 52"/>
@@ -989,13 +893,13 @@ footer p {
     </g>
     <circle cx="100" cy="25" r="5" fill="#c28a39"/>
     <circle cx="100" cy="100" r="3" fill="#c28a39"/>
-    <path d="M70 157 Q100 190 130 157" fill="none" stroke="#c28a39" stroke-width="3"/>
   </svg>
 
   <p class="om">॥ ॐ गणेशाय नमः ॥</p>
+
   <p class="hero-small">Together with their families</p>
 
-  <h1>Sneha <span>&</span> Gautam</h1>
+  <h1>Sneha <span>♥</span> Gautam</h1>
 
   <div class="gold-line"></div>
 
@@ -1007,35 +911,38 @@ footer p {
   <p class="hero-date">13 MAY 2027 · TEKTAR, DARBHANGA</p>
 
   <a href="#invitation" class="main-btn">EXPLORE THE INVITATION</a>
+
 </section>
 
 <!-- INVITATION -->
 <section class="invitation reveal" id="invitation">
+
   <h2 class="section-title">Wedding Invitation</h2>
   <p class="section-subtitle">A celebration of love and togetherness</p>
 
-  <div class="invitation-content">
+  <div class="invitation-box">
     <div class="ornament">❀ ❁ ❀</div>
 
     <p>
       With the blessings of the Almighty and our elders,
-      we joyfully invite you to celebrate the wedding
-      ceremony of
+      we joyfully invite you to celebrate the wedding ceremony of
     </p>
 
     <div class="invitation-names">Sneha & Gautam</div>
 
     <p>
-      Your gracious presence and blessings will make
-      our special occasion even more memorable.
+      Your gracious presence and blessings will make our special
+      occasion even more memorable.
     </p>
 
     <div class="ornament">✦ ✦ ✦</div>
   </div>
+
 </section>
 
 <!-- COUPLE -->
 <section class="couple reveal" id="couple">
+
   <h2 class="section-title">The Couple</h2>
   <p class="section-subtitle">Two souls, one beautiful journey</p>
 
@@ -1047,7 +954,7 @@ footer p {
       <p>The Bride</p>
     </div>
 
-    <div class="couple-heart">♥</div>
+    <div class="heart">♥</div>
 
     <div class="person-card">
       <div class="person-icon">🤵</div>
@@ -1056,10 +963,12 @@ footer p {
     </div>
 
   </div>
+
 </section>
 
 <!-- FAMILY -->
 <section class="family reveal" id="family">
+
   <h2 class="section-title">With Our Families</h2>
   <p class="section-subtitle">Blessings make every beginning beautiful</p>
 
@@ -1067,20 +976,22 @@ footer p {
     <div class="ornament">❀</div>
     <h3>With the blessings of our elders</h3>
     <p>
-      Our families cordially invite you to join us
-      in celebrating this auspicious occasion.
-      Your love, blessings and presence mean the world to us.
+      Our families cordially invite you to join us in celebrating
+      this auspicious occasion. Your love, blessings and presence
+      mean the world to us.
     </p>
     <div class="ornament">❀</div>
   </div>
+
 </section>
 
 <!-- EVENTS -->
 <section class="events reveal" id="events">
+
   <h2 class="section-title">Wedding Celebrations</h2>
   <p class="section-subtitle">The beginning of forever</p>
 
-  <div class="event-container">
+  <div class="event-grid">
 
     <div class="event-card">
       <div class="event-icon">💍</div>
@@ -1111,32 +1022,32 @@ footer p {
     </div>
 
   </div>
+
 </section>
 
 <!-- VENUE -->
 <section class="venue reveal" id="venue">
+
   <h2 class="section-title">Wedding Venue</h2>
   <p class="section-subtitle">Where our forever begins</p>
 
-  <div class="venue-card">
-    <div class="location-icon">📍</div>
+  <div class="venue-box">
+    <div class="ornament">📍</div>
     <h3>Tektar, Darbhanga</h3>
-    <p>
-      Bihar, India
-    </p>
-    <p>
-      We look forward to celebrating this beautiful
-      occasion with you.
-    </p>
+    <p>Bihar, India</p>
+    <p>We look forward to celebrating this beautiful occasion with you.</p>
   </div>
+
 </section>
 
 <!-- COUNTDOWN -->
 <section class="countdown reveal">
+
   <h2 class="section-title">The Big Day</h2>
   <p class="section-subtitle">Counting every moment until forever</p>
 
-  <div class="countdown-grid">
+  <div class="count-grid">
+
     <div class="time-box">
       <h3 id="days">00</h3>
       <p>Days</p>
@@ -1156,28 +1067,34 @@ footer p {
       <h3 id="seconds">00</h3>
       <p>Seconds</p>
     </div>
+
   </div>
+
 </section>
 
 <!-- GALLERY -->
 <section class="gallery reveal" id="gallery">
+
   <h2 class="section-title">Wedding Gallery</h2>
   <p class="section-subtitle">A glimpse of beautiful celebrations</p>
 
   <div class="gallery-grid">
+
     <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=700" alt="Wedding decoration" loading="lazy">
     <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=700" alt="Wedding celebration" loading="lazy">
     <img src="https://images.unsplash.com/photo-1465495976277-4387d4b0e4a6?w=700" alt="Wedding flowers" loading="lazy">
     <img src="https://images.unsplash.com/photo-1507504031003-b417219a0fde?w=700" alt="Wedding couple celebration" loading="lazy">
     <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=700" alt="Wedding ceremony" loading="lazy">
     <img src="https://images.unsplash.com/photo-1509927083803-4bd519298ac4?w=700" alt="Wedding details" loading="lazy">
+
   </div>
+
 </section>
 
-<!-- IMAGE LIGHTBOX -->
+<!-- IMAGE PREVIEW -->
 <div class="lightbox" id="lightbox">
-  <button class="lightbox-close" id="lightboxClose" aria-label="Close image">×</button>
-  <img src="" alt="Wedding gallery preview" id="lightboxImage">
+  <button id="closeLightbox" aria-label="Close">×</button>
+  <img src="" id="previewImage" alt="Wedding image preview">
 </div>
 
 <!-- FOOTER -->
@@ -1220,31 +1137,37 @@ if (localStorage.getItem("weddingTheme") === "dark") {
 themeToggle.addEventListener("click", () => {
   document.body.classList.toggle("dark");
 
-  const isDark = document.body.classList.contains("dark");
+  const dark = document.body.classList.contains("dark");
 
-  themeToggle.textContent = isDark ? "☀️" : "🌙";
+  themeToggle.textContent = dark ? "☀️" : "🌙";
 
-  localStorage.setItem(
-    "weddingTheme",
-    isDark ? "dark" : "light"
-  );
+  localStorage.setItem("weddingTheme", dark ? "dark" : "light");
 });
 
-/* CREATE LONG FLOWER GARLANDS */
+/* GENERATE FULL-LENGTH FLOWERS */
 
-document.querySelectorAll(".garland").forEach((garland, index) => {
+function generateGarlands() {
 
-  const totalFlowers = Math.ceil(
-    (window.innerHeight - 70) / (index % 2 === 0 ? 24 : 21)
-  );
+  document.querySelectorAll(".garland-flowers").forEach(container => {
 
-  for (let i = 0; i < totalFlowers; i++) {
-    const flower = document.createElement("div");
-    flower.className = "flower";
-    garland.appendChild(flower);
-  }
+    container.innerHTML = "";
 
-});
+    const height = window.innerHeight;
+    const flowerCount = Math.ceil(height / 22) + 5;
+
+    for (let i = 0; i < flowerCount; i++) {
+      const flower = document.createElement("div");
+      flower.className = "marigold";
+      container.appendChild(flower);
+    }
+
+  });
+
+}
+
+generateGarlands();
+
+window.addEventListener("resize", generateGarlands);
 
 /* COUNTDOWN */
 
@@ -1252,25 +1175,22 @@ const weddingDate = new Date("May 13, 2027 00:00:00").getTime();
 
 function updateCountdown() {
 
-  const now = new Date().getTime();
-  const distance = weddingDate - now;
+  const distance = weddingDate - new Date().getTime();
 
-  if (distance <= 0) {
-    ["days", "hours", "minutes", "seconds"].forEach(id => {
-      document.getElementById(id).textContent = "00";
-    });
-    return;
-  }
+  if (distance <= 0) return;
 
-  const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-  const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
-  const minutes = Math.floor((distance / (1000 * 60)) % 60);
-  const seconds = Math.floor((distance / 1000) % 60);
+  document.getElementById("days").textContent =
+    Math.floor(distance / (1000 * 60 * 60 * 24));
 
-  document.getElementById("days").textContent = days;
-  document.getElementById("hours").textContent = hours;
-  document.getElementById("minutes").textContent = minutes;
-  document.getElementById("seconds").textContent = seconds;
+  document.getElementById("hours").textContent =
+    Math.floor((distance / (1000 * 60 * 60)) % 24);
+
+  document.getElementById("minutes").textContent =
+    Math.floor((distance / (1000 * 60)) % 60);
+
+  document.getElementById("seconds").textContent =
+    Math.floor((distance / 1000) % 60);
+
 }
 
 updateCountdown();
@@ -1281,43 +1201,36 @@ setInterval(updateCountdown, 1000);
 const observer = new IntersectionObserver(entries => {
 
   entries.forEach(entry => {
-
     if (entry.isIntersecting) {
       entry.target.classList.add("show");
     }
-
   });
 
-}, {
-  threshold: 0.12
-});
+}, { threshold: 0.12 });
 
 document.querySelectorAll(".reveal").forEach(element => {
   observer.observe(element);
 });
 
-/* FALLING FLOWER PETALS */
+/* FLOWER PETALS */
 
 const petalSymbols = ["🌸", "🌼", "🌺", "❀"];
 
 function createPetals() {
 
-  const sections = document.querySelectorAll(
+  document.querySelectorAll(
     ".invitation, .couple, .family, .events, .venue"
-  );
-
-  sections.forEach(section => {
+  ).forEach(section => {
 
     const petal = document.createElement("span");
 
     petal.className = "petal";
-
     petal.textContent =
       petalSymbols[Math.floor(Math.random() * petalSymbols.length)];
 
     petal.style.left = Math.random() * 95 + "%";
     petal.style.animationDuration = (4 + Math.random() * 4) + "s";
-    petal.style.fontSize = (14 + Math.random() * 12) + "px";
+    petal.style.fontSize = (15 + Math.random() * 12) + "px";
 
     section.appendChild(petal);
 
@@ -1327,23 +1240,23 @@ function createPetals() {
 
 }
 
-setInterval(createPetals, 1500);
+setInterval(createPetals, 1800);
 
-/* GALLERY LIGHTBOX */
+/* GALLERY PREVIEW */
 
 const lightbox = document.getElementById("lightbox");
-const lightboxImage = document.getElementById("lightboxImage");
+const previewImage = document.getElementById("previewImage");
 
 document.querySelectorAll(".gallery-grid img").forEach(img => {
 
   img.addEventListener("click", () => {
-    lightboxImage.src = img.src;
+    previewImage.src = img.src;
     lightbox.classList.add("active");
   });
 
 });
 
-document.getElementById("lightboxClose").addEventListener("click", () => {
+document.getElementById("closeLightbox").addEventListener("click", () => {
   lightbox.classList.remove("active");
 });
 
@@ -1352,8 +1265,6 @@ lightbox.addEventListener("click", event => {
     lightbox.classList.remove("active");
   }
 });
-
-/* ESCAPE TO CLOSE IMAGE */
 
 document.addEventListener("keydown", event => {
   if (event.key === "Escape") {
